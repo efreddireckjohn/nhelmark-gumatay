@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration</title>
+
+<style>
+:root {
+  --primary: #0a2540;
+  --accent: #2563eb;
+  --border: #e5e7eb;
+  --bg: #f9fafb;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: #ffffff;
+  width: 460px;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+}
+
+.card h1 {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field.full {
+  grid-column: span 2;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+input, select {
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.show-pass {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+button {
+  margin-top: 25px;
+  width: 100%;
+  padding: 14px;
+  background: var(--accent);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Student Registration</h1>
+
+<div class="grid">
+  <div class="field">
+    <label>First Name</label>
+    <input id="fname">
+  </div>
+
+  <div class="field">
+    <label>Middle Name</label>
+    <input id="mname">
+  </div>
+
+  <div class="field full">
+    <label>Last Name</label>
+    <input id="lname">
+  </div>
+
+  <div class="field">
+    <label>Grade Level</label>
+    <select id="grade" onchange="loadSection()">
+      <option value="">Select</option>
+      <option value="11">Grade 11</option>
+      <option value="12">Grade 12</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Section</label>
+    <select id="section">
+      <option value="">Select</option>
+    </select>
+  </div>
+
+  <div class="field full">
+    <label>Username</label>
+    <input id="username">
+  </div>
+
+  <div class="field">
+    <label>Password</label>
+    <input type="password" id="password">
+  </div>
+
+  <div class="field">
+    <label>Confirm Password</label>
+    <input type="password" id="confirm">
+  </div>
+
+  <div class="field full show-pass">
+    <label>
+      <input type="checkbox" onclick="togglePassword()"> Show Password
+    </label>
+  </div>
+</div>
+
+<button onclick="saveData()">Create Account</button>
+</div>
+
+<script>
+function loadSection() {
+  section.innerHTML = "<option value=''>Select</option>";
+
+  if (grade.value === "11") {
+    section.innerHTML += `
+      <option>STEM 11</option>
+      <option>ABM 11</option>
+      <option>HUMSS 11</option>`;
+  }
+
+  if (grade.value === "12") {
+    section.innerHTML += `
+      <option>STEM 12</option>
+      <option>ABM 12</option>
+      <option>HUMSS 12</option>`;
+  }
+}
+
+function togglePassword() {
+  const pass = document.getElementById("password");
+  const confirmPass = document.getElementById("confirm");
+
+  if (pass.type === "password") {
+    pass.type = "text";
+    confirmPass.type = "text";
+  } else {
+    pass.type = "password";
+    confirmPass.type = "password";
+  }
+}
+
+function saveData() {
+  const pass = document.getElementById("password").value;
+  const confirmPass = document.getElementById("confirm").value;
+
+  if (pass === "" || confirmPass === "") {
+    alert("❌ Please fill in Password and Confirm Password");
+    return;
+  }
+
+  if (pass !== confirmPass) {
+    alert("❌ Password and Confirm Password do not match");
+    return;
+  }
+
+  localStorage.setItem("fname", fname.value);
+  localStorage.setItem("mname", mname.value);
+  localStorage.setItem("lname", lname.value);
+  localStorage.setItem("grade", grade.value);
+  localStorage.setItem("section", section.value);
+  localStorage.setItem("username", username.value);
+
+  location.href = "display.html";
+}
+</script>
+
+</body>
+</html>

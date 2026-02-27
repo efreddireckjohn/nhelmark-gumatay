@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | [Your Name]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --text-gray: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--light); 
+            color: var(--dark); 
+            line-height: 1.6; 
+        }
+
+        /* --- Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 10%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); letter-spacing: 1px; }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 35px; }
+        nav ul li a { 
+            text-decoration: none; 
+            color: var(--dark); 
+            font-weight: 500; 
+            font-size: 0.95rem;
+            transition: 0.3s; 
+        }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* --- Hero / Intro Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), 
+                        url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 15px; font-weight: 700; }
+        .hero p { font-size: 1.25rem; color: #cbd5e1; max-width: 700px; margin-bottom: 35px; }
+        
+        .cta-btn {
+            padding: 14px 35px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+        .cta-btn:hover { background: #1d4ed8; transform: translateY(-3px); }
+
+        /* --- Common Section Styling --- */
+        section { padding: 100px 10%; }
+        .section-title { font-size: 2.5rem; margin-bottom: 50px; text-align: center; }
+        .section-title span { color: var(--primary); }
+
+        /* --- About Section --- */
+        .about-content { max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem; color: var(--text-gray); }
+
+        /* --- Works/Projects Grid --- */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .work-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid #f1f5f9;
+        }
+        .work-card:hover { transform: translateY(-10px); }
+        .work-img { width: 100%; height: 220px; background: #e2e8f0; object-fit: cover; }
+        .work-info { padding: 25px; }
+        .work-info h3 { margin-bottom: 10px; font-size: 1.3rem; }
+        .work-info p { color: var(--text-gray); font-size: 0.95rem; }
+
+        /* --- Contact Section --- */
+        .contact-box { 
+            text-align: center; 
+            background: white; 
+            padding: 50px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+        }
+        .contact-links { margin-top: 30px; display: flex; justify-content: center; gap: 20px; }
+        .contact-links a { text-decoration: none; color: var(--primary); font-weight: 600; }
+
+        footer { text-align: center; padding: 40px; background: var(--dark); color: white; font-size: 0.9rem; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            nav ul { display: none; }
+            section { padding: 80px 5%; }
+        }
+        .projects {
+  display: flex;
+  gap: 20px;
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+}
+
+.card {
+  background: #f3f4f6;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.card-image {
+  height: 200px;
+  background: #d1d5db;
+}
+
+.card-content {
+  padding: 20px;
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">STUDENT<span>PORTFOLIO</span></div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li> <li><a href="#works">Works</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <section id="home" class="hero">
+        <h1>Hi, I'm <span style="color: var(--primary);">Mark Emance</span></h1>
+        <p>An aspiring Developer & Student currently exploring the world of technology and design.</p>
+        <a href="#works" class="cta-btn">View My Class Projects</a>
+    </section>
+    
+    <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="about-content">
+            <p>
+                I am a dedicated <strong>[Year Level, e.g., 2nd Year Computer Science]</strong> student at 
+                <strong>[Your School Name]</strong>. I have a deep passion for learning how things work 
+                behind the screen and I'm currently honing my skills in web development and problem-solving.
+            </p>
+            <p style="margin-top: 20px;">
+                My goal is to bridge the gap between academic theory and real-world application. 
+                I am a fast learner, a team player, and I am always looking for opportunities 
+                to grow my technical expertise through hands-on projects.
+            </p>
+        </div>
+    </section>
+    
+    <section id="skills" style="background: #f1f5f9;">
+        <h2 class="section-title">My <span>Learning Path</span></h2>
+        <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; max-width: 800px; margin: 0 auto;">
+            <span class="tag" style="background: rgb(255, 255, 255); padding: 10px 20px; border-radius: 8px; border: 1px solid #ddd;">HTML</span>
+            <span class="tag" style="background: white; padding: 10px 20px; border-radius: 8px; border: 1px solid #ddd;">CSS</span>
+            <span class="tag" style="background: white; padding: 10px 20px; border-radius: 8px; border: 1px solid #ddd;">JavaScript</span>
+         
+        </div>
+    </section>
+    
+   <div class="projects">
+
+  <a href="gumatay2.html" class="card-link">
+    <div class="card">
+      <img src="UUU.png" alt="Final Class Project" class="card-image">
+      <div class="card-content">
+        <h3>Final Class Project</h3>
+        <p>A web-based application built as a final requirement.</p>
+      </div>
+    </div>
+  </a>
+
+  <a href="gumatayfile.html" class="card-link">
+    <div class="card">
+      <img src="HHH.png" alt="Personal Experiment" class="card-image">
+      <div class="card-content">
+        <h3>Personal Experiment</h3>
+        <p>A simple project I made while teaching myself.</p>
+      </div>
+    </div>
+  </a>
+
+</div>
+    <section id="contact">
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+        <div class="contact-box">
+            <p>I'm currently looking for new opportunities and collaborations. Feel free to reach out to me through my social media or email!</p>
+            
+            <div class="contact-links" style="margin-top: 30px; display: flex; flex-direction: column; gap: 15px; align-items: center;">
+                
+                <a href="mailto:gumataynhelmark.com" style="text-decoration: none; color: var(--dark); font-size: 1.1rem; display: flex; align-items: center; gap: 10px;">
+                    <span style="background: var(--primary); color: white; padding: 8px 12px; border-radius: 50%;">📧</span> 
+                    gumataynhelmark@gamil.com
+                </a>
+    
+                <a href="https://www.facebook.com/nhelmark.gumatay.5" target="_blank" style="text-decoration: none; color: var(--dark); font-size: 1.1rem; display: flex; align-items: center; gap: 10px;">
+                    <span style="background: #1877F2; color: white; padding: 8px 14px; border-radius: 50%;">f</span> 
+                    Connect on Facebook
+                </a>
+    
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2026 Mark Emance | Student Portfolio</p>
+        <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 5px;">Built with passion and code.</p>
+    </footer>
+
+</body>
+</html>
